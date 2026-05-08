@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Attendance Tracker</title>
+
+    <py-config>
+        packages = ["numpy", "matplotlib"]
+    </py-config>
+
+    <style>
+        body{
+            background: #F6F4E8;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+        .navbar{
+            padding: 12px 20px;
+        }
+        .navbar-custom{
+            background-color: #AF3E3E;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .navbar-brand{
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            font-size: 22px;
+        }
+        .nav-link{
+            color: white;
+            margin-left: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .nav-link:hover{
+            color: #e9bfbf;
+        }
+        .attendancecontainer{
+            background: #CD5656;
+            width: 95%;
+            max-width: 1300px;
+
+            margin: 50px auto;
+            padding: 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .attendance-form{
+            background: #f2cece;
+            padding: 30px;
+            border-radius: 25px;
+            width: 420px;
+
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+        .attendance-form h2{
+            color: #d06363;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+        }
+        .attendance-form label{
+            text-align: left;
+            font-weight: bold;
+            color: #6e2323;
+        }
+        .attendance-form input,
+        .attendance-form select{
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-family: 'Poppins', sans-serif;
+        }
+        .attendance-form button{
+            background: rgb(218, 61, 77);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .attendance-form button:hover{
+            background: rgb(234, 90, 104);
+        }
+        #result{
+            color: #9E3B3B;
+            font-weight: bold;
+        }
+        .graph-box{
+            background: white;
+            padding: 20px;
+            width: 700px;
+        }
+
+        #graph img{
+            width: 100%;
+            height: 450px;
+            object-fit: contain;
+        }
+
+        footer{
+            background: linear-gradient(90deg, #CD5656, #AF3E3E);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+<!--Navbar-->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+
+            <i class="fa-solid fa-school school-icon"></i>
+
+            <a class="navbar-brand">Class Website</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="tracker.html">Academic Tracker</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Class photos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="classmate.html">Classmate list</a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+    <br>
+
+    <h1 style="font-family: Montserrat; color:#722323;">
+        Attendance Tracker Page
+    </h1>
+
+    <div class="attendancecontainer">
+
+        <div class="attendance-form">
+
+            <h2>Attendance Tracker</h2>
+
+            <label>Select Day</label>
+
+            <select id="day">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+            </select>
+
+            <label>Absences</label>
+
+            <input type="number"
+                   id="absence"
+                   placeholder="Enter number of absences">
+
+            <button py-click="submit_data" type="button">
+                Submit
+            </button>
+
+            <div id="result"></div>
+
+        </div>
+<!--container for the graph-->
+        <div class="graph-box">
+            <div id="graph"></div>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2025-2026 10-Ruby. All rights reserved.
+    </footer>
+
+    <script type="py" src="tracker.py"></script>
+
+</body>
+</html>

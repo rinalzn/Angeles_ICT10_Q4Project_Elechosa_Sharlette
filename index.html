@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <title>Classmate System</title>
+    <style>
+        body{
+            background: #F6F4E8;
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar{
+            padding: 12px 20px;
+        }
+        .navbar-custom {
+            background-color: #AF3E3E;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .navbar-brand{
+            font-family: 'Montserrat', sans-serif;
+            font-size:20px;
+        }
+        .navbar-custom,
+        .navbar-brand,
+        .navbar-custom,
+        .nav-link {
+            color: white;
+        }
+        .navbar-custom,
+        .navbar-brand:hover,
+        .nav-link:hover{
+            color: #e9bfbf;
+        }
+        .navbar-custom .nav-link{
+            position: relative;
+            margin-left: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .school-icon {
+            font-size: 22px;
+            color: #f8f9fa;
+            margin: auto;
+            margin-right: 10px;
+        }
+        h1{
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 55px;
+            font-weight: bold;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            color: #722323;
+        }
+        .card{
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.3s ease;
+            margin-bottom: 30px;
+        }
+        .card:hover{
+            transform: translateY(-5px);
+        }
+        .card img{
+            height: 250px;
+            object-fit: cover;
+        }
+        .card-body{
+            text-align: left;
+        }
+        .card-title{
+            font-family: 'Poppins', sans-serif;
+            font-weight: bold;
+            font-size: 28px;
+            color: #CD5656;
+        }
+        .card-text{
+            font-size: 18px;
+            color: #555;
+        }
+        footer{
+            background: linear-gradient(90deg, #CD5656, #AF3E3E);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+<!--Navbar-->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+
+            <i class="fa-solid fa-school school-icon"></i>
+
+            <a class="navbar-brand">Class Website</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="tracker.html">Academic Tracker</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Class photos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="classmate.html">Classmate list</a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <h1>Highlights of Our 10-Ruby Journey</h1>
+<!--creates the picture boxes for the gallery of 10-Ruby Journey-->
+    <div class="container mt-5">
+        <div class="row" id="gallery"></div>
+    </div>
+
+    <footer>
+        © 2025-2026 10-Ruby. All rights reserved.
+    </footer>
+
+    <script type="py" src="main.py"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
